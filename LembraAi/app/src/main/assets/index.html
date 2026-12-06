@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Lembra Aí</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#ECE3FA;color:#1A1033;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.app{min-height:100%;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column}
+.hd{padding:22px 22px 12px;display:flex;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-size:13px;color:#5B6474;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+h1{margin:4px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+h2{margin:0;font-size:17px;font-weight:700}
+.body{flex:1;padding:4px 18px 170px;display:flex;flex-direction:column;gap:14px}
+.hero{background:#1A1033;color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.hero .row{display:flex;justify-content:space-between;align-items:center}
+.muted-d{font-size:13px;color:#C4B5E0;font-weight:600}
+.chip{font-size:12px;font-weight:700;background:#2E1F52;color:#D6BCFA;padding:5px 10px;border-radius:20px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-size:40px;font-weight:800;letter-spacing:-.03em}
+.big span{font-size:17px;font-weight:600;color:#E9DFFB}
+.track{flex:1;height:8px;background:#2E1F52;border-radius:8px;overflow:hidden}
+.track i{display:block;height:8px;background:#B794F6;border-radius:8px}
+.btn-hero{height:46px;border:0;border-radius:14px;background:#B794F6;color:#1E0B3B;font-weight:700;font-size:14px}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 0}
+.sec span{font-size:13px;color:#5B6474;font-weight:600}
+.card{background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 2px rgba(26,16,51,.06)}
+.ic{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}
+.cbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;background:none;border:0;text-align:left;padding:0;color:inherit}
+.cbody .top{display:flex;justify-content:space-between;gap:8px}
+.cbody .nm{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbody .ct{font-size:12px;font-weight:700}
+.cbody .rule{font-size:12.5px;color:#5B6474}
+.mini{height:5px;background:#EEF1F4;border-radius:5px;overflow:hidden;margin-top:2px}
+.mini i{display:block;height:5px;border-radius:5px}
+.chk{width:46px;height:46px;flex:none;border-radius:14px;border:1.5px solid #DDE2E8;display:flex;align-items:center;justify-content:center;background:#fff;color:#5B6474}
+.chk.on{background:#6D28D9;border-color:#6D28D9;color:#fff}
+.empty{background:#fff;border-radius:18px;padding:28px 20px;text-align:center;color:#5B6474;font-size:14px;line-height:1.5}
+.fab{position:fixed;right:18px;bottom:92px;height:56px;padding:0 22px;border:0;border-radius:28px;background:#6D28D9;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(109,40,217,.35)}
+nav{position:fixed;left:0;right:0;bottom:0;height:76px;background:#fff;border-top:1px solid #E4E8ED;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#5B6474;font-size:11px;font-weight:600;min-width:72px;min-height:48px}
+nav button.on{color:#6D28D9;font-weight:700}
+/* formulário */
+.form{background:#F4EDFD;min-height:100%}
+.fhd{padding:16px 14px 8px;display:flex;align-items:center;gap:8px}
+.back{width:46px;height:46px;border:0;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#1A1033}
+.fhd h1{margin:0 0 0 4px;font-size:22px}
+.fbody{padding:8px 20px 120px;display:flex;flex-direction:column;gap:20px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:13px;font-weight:700;color:#3A4352}
+.inp{height:52px;border:1.5px solid #DDE2E8;border-radius:14px;padding:0 14px;font-size:16px;color:#1A1033;background:#fff;outline-color:#6D28D9;width:100%}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kinds button{height:66px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;border:1.5px solid #DDE2E8;background:#fff;color:#5B6474}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#E6DCF7;padding:4px;border-radius:14px}
+.seg button{height:42px;border:0;border-radius:11px;font-weight:700;font-size:14px;background:transparent;color:#5B6474}
+.seg button.on{background:#fff;color:#1A1033;box-shadow:0 1px 3px rgba(26,16,51,.12)}
+.box{background:#fff;border:1.5px solid #E4E8ED;border-radius:16px;padding:4px 14px}
+.line{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:10px}
+.line+.line{border-top:1px solid #E4E8ED}
+.line>span{font-size:15px;font-weight:600}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:40px;height:40px;border-radius:10px;border:1.5px solid #DDE2E8;background:#fff;font-size:20px;font-weight:700;color:#1A1033}
+.step b{min-width:74px;text-align:center;font-size:16px}
+.time{height:42px;border:1.5px solid #DDE2E8;border-radius:10px;padding:0 10px;font-size:16px;font-weight:700;color:#1A1033;background:#fff}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{height:46px;border-radius:12px;font-weight:700;font-size:14px;border:1.5px solid #DDE2E8;background:#fff;color:#5B6474}
+.days button.on{background:#1A1033;border-color:#1A1033;color:#fff}
+.sw-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sw{width:54px;height:32px;flex:none;border:0;border-radius:16px;padding:3px;display:flex;background:#C9D0D8;justify-content:flex-start}
+.sw.on{background:#6D28D9;justify-content:flex-end}
+.sw i{width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.small{font-size:12.5px;color:#5B6474}
+.prev{background:#E6DCF7;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.prev b{font-size:13px;color:#5B21B6}
+.prev span{font-size:13px;color:#3B1F6E;line-height:1.55}
+.del{height:50px;border:1.5px solid #F2C6CF;border-radius:14px;background:#fff;color:#B4233C;font-weight:700;font-size:15px}
+.savebar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px 18px;background:#F4EDFD;border-top:1px solid #E4E8ED}
+.save{width:100%;height:56px;border:0;border-radius:16px;background:#6D28D9;color:#fff;font-weight:800;font-size:16px}
+/* histórico e ajustes */
+.hrow{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.hrow .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.hrow .top span{color:#5B6474;font-weight:600}
+.hbar{height:10px;background:#EEE8F8;border-radius:10px;overflow:hidden}
+.hbar i{display:block;height:10px;background:#6D28D9;border-radius:10px}
+.set{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.set .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.set .top b{font-size:15px}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.pill.ok{background:#E3F6EC;color:#11663B}
+.pill.no{background:#FDE8EC;color:#A3203A}
+.sbtn{height:46px;border:0;border-radius:12px;background:#6D28D9;color:#fff;font-weight:700;font-size:14px}
+.toast{position:fixed;left:14px;right:14px;top:14px;background:#1A1033;color:#fff;border-radius:16px;padding:14px 16px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(26,16,51,.3);transform:translateY(-140%);transition:transform .25s}
+.toast.show{transform:none}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  // ---------- ponte com o Android (ou simulação no navegador) ----------
+  var A = window.Android || (function () {
+    var LS = window.localStorage;
+    function get(k, d) { try { var v = LS.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+    function set(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    return {
+      getReminders: function () { return JSON.stringify(get('reminders', null)); },
+      saveReminders: function (j) { set('reminders', JSON.parse(j)); },
+      getDone: function (day) { return JSON.stringify(get('done_' + day, {})); },
+      markDone: function (id) { var d = get('done_' + dayKey(new Date()), {}); d[id] = (d[id] || 0) + 1; set('done_' + dayKey(new Date()), d); },
+      testNotification: function (t, b) { showToast('Notificação: ' + t); },
+      permStatus: function () { return JSON.stringify({ notif: true, exact: true, battery: false }); },
+      requestNotif: function () {}, openExactSettings: function () {}, openBatterySettings: function () {}
+    };
+  })();
+
+  var KINDS = {
+    agua:  { label: 'Água',       fg: '#1D6FD6', bg: '#E6F0FC', svg: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>' },
+    supl:  { label: 'Suplemento', fg: '#B4541A', bg: '#FCEDE3', svg: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>' },
+    corpo: { label: 'Corpo',      fg: '#BE185D', bg: '#FCE7F3', svg: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' },
+    outro: { label: 'Outro',      fg: '#3F4A5A', bg: '#ECEEF1', svg: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>' }
+  };
+  var STEPS = [15, 30, 45, 60, 90, 120, 180, 240, 300, 360, 480, 720];
+  var DAYL = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+  var DAYN = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+  function svg(p, s, w) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function toMin(t) { var p = String(t || '0:0').split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
+  function fmt(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function stepLabel(m) { if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return r ? h + 'h' + pad(r) : h + (h === 1 ? ' hora' : ' horas'); }
+  function slots(r) {
+    if (r.mode === 'fixed') return [toMin(r.time)];
+    var out = [], s = toMin(r.start), e = toMin(r.end), ev = Math.max(5, +r.every || 60);
+    for (var m = s; m <= e; m += ev) out.push(m);
+    return out;
+  }
+  function ruleText(r) {
+    var t = r.mode === 'fixed' ? 'Todo dia às ' + r.time : 'A cada ' + stepLabel(+r.every) + ' · ' + r.start + '–' + r.end;
+    var n = r.days.filter(Boolean).length;
+    if (n < 7) t += ' · ' + r.days.map(function (on, i) { return on ? DAYL[i] : ''; }).join('');
+    return t + (r.qty ? ' · ' + r.qty : '');
+  }
+
+  // ---------- estado ----------
+  var reminders = JSON.parse(A.getReminders() || 'null');
+  if (!reminders) {
+    reminders = [
+      { id: 'r1', name: 'Beber água', kind: 'agua', mode: 'interval', every: 120, start: '07:00', end: '22:00', time: '08:00', days: [true, true, true, true, true, true, true], qty: '300 ml', insist: true },
+      { id: 'r2', name: 'Tomar creatina', kind: 'supl', mode: 'fixed', every: 120, start: '07:00', end: '22:00', time: '08:00', days: [true, true, true, true, true, true, true], qty: '5 g', insist: true }
+    ];
+    A.saveReminders(JSON.stringify(reminders));
+  }
+  var view = 'home', form = null, editingId = null;
+
+  function persist() { A.saveReminders(JSON.stringify(reminders)); }
+  function doneToday() { try { return JSON.parse(A.getDone(dayKey(new Date())) || '{}'); } catch (e) { return {}; } }
+
+  var toastTimer;
+  function showToast(msg) {
+    var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  // ---------- telas ----------
+  function navBar() {
+    function b(id, label, icon) { return '<button data-nav="' + id + '" class="' + (view === id ? 'on' : '') + '">' + svg(icon) + label + '</button>'; }
+    return '<nav>' +
+      b('home', 'Hoje', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>') +
+      b('hist', 'Histórico', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>') +
+      b('set', 'Ajustes', '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>') +
+      '</nav>';
+  }
+
+  function homeHtml() {
+    var now = new Date(), nowM = now.getHours() * 60 + now.getMinutes(), wd = now.getDay();
+    var done = doneToday(), next = null, dAll = 0, tAll = 0;
+    var cards = reminders.map(function (r) {
+      var k = KINDS[r.kind] || KINDS.outro, active = r.days[wd], sl = active ? slots(r) : [];
+      var total = sl.length, d = Math.min(done[r.id] || 0, total);
+      dAll += d; tAll += total;
+      sl.forEach(function (m) { if (m > nowM && (!next || m < next.m)) next = { m: m, r: r }; });
+      var full = total > 0 && d >= total;
+      return '<div class="card">' +
+        '<div class="ic" style="background:' + k.bg + ';color:' + k.fg + '">' + svg(k.svg) + '</div>' +
+        '<button class="cbody" data-edit="' + r.id + '" aria-label="Editar ' + esc(r.name) + '">' +
+          '<div class="top"><span class="nm">' + esc(r.name) + '</span><span class="ct" style="color:' + k.fg + '">' + (active ? d + '/' + total : 'folga hoje') + '</span></div>' +
+          '<span class="rule">' + esc(ruleText(r)) + '</span>' +
+          '<div class="mini"><i style="background:' + k.fg + ';width:' + (total ? Math.round(d / total * 100) : 0) + '%"></i></div>' +
+        '</button>' +
+        '<button class="chk' + (full ? ' on' : '') + '" data-done="' + r.id + '" aria-label="Marcar ' + esc(r.name) + ' como feito"' + (active ? '' : ' disabled') + '>' + svg('<path d="M5 12l5 5 9-10"/>', 20, 2.4) + '</button>' +
+        '</div>';
+    }).join('');
+    var date = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    var hi = now.getHours() < 12 ? 'Bom dia' : now.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
+    var diff = next ? next.m - nowM : 0;
+    var inTxt = next ? (diff >= 60 ? 'em ' + Math.floor(diff / 60) + 'h ' + (diff % 60) + 'min' : 'em ' + diff + ' min') : 'amanhã';
+    return '<div class="screen">' +
+      '<div class="hd"><div><div class="eyebrow">' + esc(date) + '</div><h1>' + hi + '</h1></div></div>' +
+      '<div class="body">' +
+        '<div class="hero">' +
+          '<div class="row"><span class="muted-d">Próximo lembrete</span><span class="chip">' + inTxt + '</span></div>' +
+          '<div class="big"><b>' + (next ? fmt(next.m) : '—') + '</b><span>' + esc(next ? next.r.name : 'Tudo certo por hoje') + '</span></div>' +
+          '<div class="row" style="gap:10px"><div class="track"><i style="width:' + (tAll ? Math.round(dAll / tAll * 100) : 0) + '%"></i></div><span class="muted-d" style="font-size:12px">' + dAll + ' de ' + tAll + ' hoje</span></div>' +
+          '<button class="btn-hero" id="test">Testar notificação</button>' +
+        '</div>' +
+        '<div class="sec"><h2>Seus lembretes</h2><span>' + reminders.length + (reminders.length === 1 ? ' ativo' : ' ativos') + '</span></div>' +
+        (cards || '<div class="empty">Nenhum lembrete ainda.<br>Toque em <b>Novo lembrete</b> para criar o primeiro.</div>') +
+      '</div>' +
+      '<button class="fab" id="new">' + svg('<path d="M12 5v14M5 12h14"/>', 20, 2.4) + 'Novo lembrete</button>' +
+      navBar() + '</div>';
+  }
+
+  function formHtml() {
+    var f = form, k = f.kind;
+    var kinds = Object.keys(KINDS).map(function (id) {
+      var x = KINDS[id], on = id === k;
+      return '<button data-kind="' + id + '" style="' + (on ? 'border-color:' + x.fg + ';background:' + x.bg + ';color:' + x.fg : '') + '" aria-pressed="' + on + '">' + svg(x.svg, 20) + x.label + '</button>';
+    }).join('');
+    var days = DAYL.map(function (l, i) { return '<button data-day="' + i + '" class="' + (f.days[i] ? 'on' : '') + '" aria-label="' + DAYN[i] + '" aria-pressed="' + !!f.days[i] + '">' + l + '</button>'; }).join('');
+    var sl = slots(f), n = f.days.filter(Boolean).length;
+    var pTitle = n === 0 ? 'Escolha pelo menos um dia' : (f.mode === 'interval' && toMin(f.end) < toMin(f.start)) ? 'O fim precisa ser depois do começo' :
+      'Você será avisado ' + sl.length + (sl.length === 1 ? ' vez' : ' vezes') + ' por dia' + (n === 7 ? ', todos os dias' : ', ' + n + (n === 1 ? ' dia' : ' dias') + ' por semana');
+    var when = f.mode === 'interval'
+      ? '<div class="box">' +
+          '<div class="line"><span>A cada</span><div class="step"><button data-step="-1" aria-label="Diminuir intervalo">−</button><b>' + stepLabel(+f.every) + '</b><button data-step="1" aria-label="Aumentar intervalo">+</button></div></div>' +
+          '<div class="line"><label for="st">Começa às</label><input class="time" type="time" id="st" value="' + f.start + '"></div>' +
+          '<div class="line"><label for="en">Termina às</label><input class="time" type="time" id="en" value="' + f.end + '"></div>' +
+        '</div>'
+      : '<div class="box"><div class="line"><label for="tm">Todo dia às</label><input class="time" type="time" id="tm" value="' + f.time + '"></div></div>';
+    return '<div class="screen form">' +
+      '<div class="fhd"><button class="back" id="back" aria-label="Voltar">' + svg('<path d="M15 5l-7 7 7 7"/>', 20, 2.4) + '</button><h1>' + (editingId ? 'Editar lembrete' : 'Novo lembrete') + '</h1></div>' +
+      '<div class="fbody">' +
+        '<div class="fld"><label class="lbl" for="nm">Nome</label><input class="inp" id="nm" value="' + esc(f.name) + '" placeholder="Ex.: Tomar creatina" autocomplete="off"></div>' +
+        '<div class="fld"><span class="lbl">Categoria</span><div class="kinds">' + kinds + '</div></div>' +
+        '<div class="fld"><span class="lbl">Quando avisar</span>' +
+          '<div class="seg"><button data-mode="interval" class="' + (f.mode === 'interval' ? 'on' : '') + '">Em intervalos</button><button data-mode="fixed" class="' + (f.mode === 'fixed' ? 'on' : '') + '">Horário fixo</button></div>' +
+          when + '</div>' +
+        '<div class="fld"><span class="lbl">Dias da semana</span><div class="days">' + days + '</div></div>' +
+        '<div class="fld"><label class="lbl" for="qt">Quantidade (opcional)</label><input class="inp" id="qt" value="' + esc(f.qty) + '" placeholder="Ex.: 300 ml, 5 g" autocomplete="off"></div>' +
+        '<div class="sw-row"><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Insistir se eu não marcar</b><span class="small">Repete o aviso a cada 10 min, até 3 vezes</span></div>' +
+          '<button class="sw' + (f.insist ? ' on' : '') + '" id="insist" aria-pressed="' + !!f.insist + '" aria-label="Insistir se eu não marcar"><i></i></button></div>' +
+        '<div class="prev"><b>' + pTitle + '</b><span>' + sl.map(fmt).join(' · ') + '</span></div>' +
+        (editingId ? '<button class="del" id="del">Excluir lembrete</button>' : '') +
+      '</div>' +
+      '<div class="savebar"><button class="save" id="save">Salvar lembrete</button></div>' +
+      '</div>';
+  }
+
+  function histHtml() {
+    var rows = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var done = {}; try { done = JSON.parse(A.getDone(dayKey(d)) || '{}'); } catch (e) {}
+      var t = 0, ok = 0;
+      reminders.forEach(function (r) { if (r.days[d.getDay()]) { var n = slots(r).length; t += n; ok += Math.min(done[r.id] || 0, n); } });
+      var label = i === 0 ? 'Hoje' : i === 1 ? 'Ontem' : d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric' });
+      rows += '<div class="hrow"><div class="top">' + esc(label.charAt(0).toUpperCase() + label.slice(1)) + '<span>' + ok + ' de ' + t + '</span></div><div class="hbar"><i style="width:' + (t ? Math.round(ok / t * 100) : 0) + '%"></i></div></div>';
+    }
+    return '<div class="screen"><div class="hd"><div><div class="eyebrow">Últimos 7 dias</div><h1>Histórico</h1></div></div><div class="body">' + rows + '</div>' + navBar() + '</div>';
+  }
+
+  function setHtml() {
+    var p = {}; try { p = JSON.parse(A.permStatus()); } catch (e) {}
+    function card(title, ok, desc, btn, id) {
+      return '<div class="set"><div class="top"><b>' + title + '</b><span class="pill ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Ativado' : 'Desativado') + '</span></div><span class="small">' + desc + '</span>' + (ok ? '' : '<button class="sbtn" id="' + id + '">' + btn + '</button>') + '</div>';
+    }
+    return '<div class="screen"><div class="hd"><div><div class="eyebrow">Lembra Aí</div><h1>Ajustes</h1></div></div><div class="body">' +
+      card('Notificações', p.notif, 'Sem isso o app não consegue te avisar.', 'Permitir notificações', 'pNotif') +
+      card('Alarmes no horário exato', p.exact, 'Garante que o aviso chegue na hora certa, e não minutos depois.', 'Abrir configuração', 'pExact') +
+      card('Rodar sem restrição de bateria', p.battery, 'Em celulares Samsung, Xiaomi e Motorola, a economia de bateria pode segurar os avisos. Liberar evita atrasos.', 'Liberar bateria', 'pBat') +
+      '<div class="set"><b style="font-size:15px">Dica</b><span class="small">Os lembretes continuam funcionando com o app fechado e depois de reiniciar o celular. Na notificação, toque em <b>Feito</b> para registrar ou em <b>Adiar 10 min</b>.</span></div>' +
+      '<span class="small" style="text-align:center;padding:8px">Lembra Aí · versão 1.0</span>' +
+      '</div>' + navBar() + '</div>';
+  }
+
+  function render() {
+    var el = document.getElementById('app');
+    el.innerHTML = view === 'home' ? homeHtml() : view === 'form' ? formHtml() : view === 'hist' ? histHtml() : setHtml();
+    window.scrollTo(0, view === 'form' ? window.scrollY : 0);
+  }
+
+  // ---------- ações ----------
+  function openForm(id) {
+    editingId = id || null;
+    var r = id && reminders.filter(function (x) { return x.id === id; })[0];
+    form = r ? JSON.parse(JSON.stringify(r)) : { name: '', kind: 'agua', mode: 'interval', every: 120, start: '07:00', end: '22:00', time: '08:00', days: [true, true, true, true, true, true, true], qty: '', insist: true };
+    view = 'form'; render(); window.scrollTo(0, 0);
+  }
+  function readInputs() {
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value : null; };
+    if (g('nm') !== null) form.name = g('nm');
+    if (g('qt') !== null) form.qty = g('qt');
+    if (g('st')) form.start = g('st');
+    if (g('en')) form.end = g('en');
+    if (g('tm')) form.time = g('tm');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    var d = t.dataset;
+    if (d.nav) { view = d.nav; render(); return; }
+    if (d.edit) { openForm(d.edit); return; }
+    if (d.done) { A.markDone(d.done); render(); showToast('Registrado. Mandou bem!'); return; }
+    if (t.id === 'new') { openForm(null); return; }
+    if (t.id === 'test') {
+      var r = reminders[0];
+      A.testNotification(r ? 'Hora de: ' + r.name.toLowerCase() : 'Lembra Aí', r && r.qty ? r.qty + ' · toque em Feito para registrar' : 'Assim seus lembretes vão aparecer');
+      return;
+    }
+    if (t.id === 'pNotif') { A.requestNotif(); return; }
+    if (t.id === 'pExact') { A.openExactSettings(); return; }
+    if (t.id === 'pBat') { A.openBatterySettings(); return; }
+    if (view !== 'form') return;
+    readInputs();
+    if (t.id === 'back') { view = 'home'; render(); return; }
+    if (d.kind) form.kind = d.kind;
+    if (d.mode) form.mode = d.mode;
+    if (d.day) form.days[+d.day] = !form.days[+d.day];
+    if (d.step) { var i = STEPS.indexOf(+form.every); if (i < 0) i = 5; form.every = STEPS[Math.max(0, Math.min(STEPS.length - 1, i + (+d.step)))]; }
+    if (t.id === 'insist') form.insist = !form.insist;
+    if (t.id === 'del') {
+      reminders = reminders.filter(function (x) { return x.id !== editingId; });
+      persist(); view = 'home'; render(); showToast('Lembrete excluído'); return;
+    }
+    if (t.id === 'save') {
+      if (!form.days.some(Boolean)) { showToast('Escolha pelo menos um dia'); return; }
+      if (form.mode === 'interval' && toMin(form.end) < toMin(form.start)) { showToast('O horário final precisa ser depois do inicial'); return; }
+      form.name = (form.name || '').trim() || 'Lembrete';
+      if (editingId) reminders = reminders.map(function (x) { return x.id === editingId ? Object.assign({}, form, { id: editingId }) : x; });
+      else reminders.push(Object.assign({}, form, { id: 'r' + Date.now() }));
+      persist(); view = 'home'; render(); showToast('Lembrete salvo. Pode deixar que eu aviso!'); return;
+    }
+    render();
+  });
+  document.addEventListener('change', function (e) { if (view === 'form' && e.target.type === 'time') { readInputs(); render(); } });
+
+  // chamados pelo Android
+  window.appBack = function () { if (view === 'form') { view = 'home'; render(); return true; } if (view !== 'home') { view = 'home'; render(); return true; } return false; };
+  window.appRefresh = function () { if (view !== 'form') render(); };
+  setInterval(function () { if (view === 'home') render(); }, 30000);
+  render();
+})();
+</script>
+</body>
+</html>
